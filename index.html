@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><title>看板</title><style>body{font:17px/1.7 system-ui,sans-serif;margin:20vh auto;padding:0 20px;max-width:26em;text-align:center;color:#10223a;background:#fff}</style></head><body><p id="m">載入中…</p><script>
+const b=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)),say=t=>document.getElementById('m').textContent=t;
+(async()=>{let D;const h=location.hash.slice(1);
+try{const q=await fetch('data.txt?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;D=(await q.text()).trim()}catch(e){return say('現在讀不到資料，請過一分鐘再重新整理。')}
+try{if(!h)throw 0;const r=b(D),k=await crypto.subtle.importKey('raw',b(h.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt']);
+const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},k,r.slice(12)));if(document.readyState!=='complete')await new Promise(f=>addEventListener('load',f));window.__v=D.slice(0,16);document.open();document.write(t);document.close()}
+catch(e){say('這個連結不完整，請跟給你連結的人再拿一次完整的網址。')}})();
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
